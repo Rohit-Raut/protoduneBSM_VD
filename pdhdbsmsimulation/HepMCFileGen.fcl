@@ -1,0 +1,10 @@
+BEGIN_PROLOG
+
+standard_hepmcfilegen:
+{
+  module_type:   "HepMCFileGen"
+  filename: "/pnfs/dune/scratch/users/rraut/protodunedm/HNLs/NP02_dat_format_testing/events-ndecay-246MeV-1e-06-fromkaon+-w133.dat"
+  EventsPerPOT: 10
+}
+
+END_PROLOG

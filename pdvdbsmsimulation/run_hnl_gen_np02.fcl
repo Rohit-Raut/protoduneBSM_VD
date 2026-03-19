@@ -1,0 +1,48 @@
+#include "HepMCFileGen.fcl"
+#include "services_refactored_pdune.fcl"
+
+process_name:HepMCFileGen
+
+services:{
+    TFileService: 	{fileName: "hnl_gen_np02_hist.root"}
+    TimeTracker: 	@local::dune_time_tracker
+    MemoryTracker: 	@local::dune_memory_tracker
+    RandomNumberGenerator: {}
+    FileCatalogMetadata: @local::art_file_catalog_mc
+    @table::protodunevd_refactored_simulation_services
+    IFDH: {}
+}
+
+source: {
+    module_type: EmptyEvent
+    timestampPlugin: {plugin_type: "GeneratedEventTimestamp"}
+    maxEvents: 100
+    firstRun: 1
+    firstEvent: 1
+
+}
+physics: {
+    producers: {
+	generator: @local::standard_hepmcfilegen
+    	rns: {module_type: "RandomNumberSaver"}
+
+    }
+    simulate: [generator, rns]
+    stream1: [out1]
+    trigger_paths: [simulate]
+    end_paths: [stream1]
+}
+
+outputs: 
+{
+    out1: 
+    {
+	module_type: RootOutput
+	fileName: "hnls_gen_np02_246MeV_kaonminus.root"
+	dataTier: "generated"
+	compressionLevel: 1
+    }
+}
+
+physics.producers.generator.filename: "/pnfs/dune/scratch/users/rraut/protodunedm/HNLs/NP02_dat_format_testing/events-ndecay-246MeV-1e-06-fromkaon+-w133.dat"
+physics.producers.generator.EventPerPOT: 10
