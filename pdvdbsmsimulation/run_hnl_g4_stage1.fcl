@@ -1,0 +1,52 @@
+#include "services_refactored_pdune.fcl"
+#include "LArG4_dune.fcl"
+
+process_name: G4Stage1
+
+services: {
+    TFileService: { fileName: "g4_protoDUNE_hist.root"}
+    TimeTracker: {}
+    MemoryTracker: {}
+    RandomNumberGenerator: {}
+    message: @local::standard_info
+    @table::protodunevd_refactored_simulation_services
+    @table::protodunevd_larg4_services
+
+    NuRandomService: @local::dune_prod_seedservice
+
+}
+
+source: 
+{
+    module_type: RootInput
+    maxEvents: 10
+    fileNames: ["gen_protoDUNE.root"]
+
+}
+services.DAPHNEChannelMapService.FileName: "PDVD_PDS_Mapping_v07082025.json"
+services.WireReadout.PDMapTool.MappingFile: "PDVD_PDS_Mapping_v07082025.json"
+
+physics: {
+    producers: {
+	largeant: @local::protodune_larg4
+	rns: {module_type: "RandomSaver"}
+
+    }
+    anayzers: 		{}
+    simulate: 		[largeant]
+    stream1: 		[out1]
+    trigger_paths: 	[simulate]
+    end_paths: 		[stream1]
+}
+
+outputs:
+{
+    out1: {
+	module_type: RootOutput
+    	fileName: 	"%ifb_g4_stage1.root"
+    	dataTier: 	"simulated"
+    	outCommands: [ "keep *" ]
+    	compressionLevel: 1
+
+    }
+}
