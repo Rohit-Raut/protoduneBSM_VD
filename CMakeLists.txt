@@ -56,10 +56,10 @@ include(BuildPlugins)
 # add cet_find_library commands here when needed
 
 # ADD SOURCE CODE SUBDIRECTORIES HERE
-add_subdirectory(pdhdbsmsimulation)
+#add_subdirectory(pdhdbsmsimulation)
 
-# tests
-add_subdirectory(test)
+#ADD source subdirectory for pdvd
+add_subdirectory(pdvdbsmsimulation)
 
 # ups - table and config files
 # must be AFTER all other subdirectories
