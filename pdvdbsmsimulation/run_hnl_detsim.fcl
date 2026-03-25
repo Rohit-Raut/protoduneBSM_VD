@@ -1,5 +1,5 @@
-#include "triggersim_makers.fcl"
-#include "triggersim.fcl"
+##include "triggersim_makers.fcl"
+##include "triggersim.fcl"
 ##include "services_protodunevd.fcl"
 #include "wirecell_dune.fcl"
 #include "opticaldetectormodules_dune.fcl"
@@ -26,8 +26,8 @@ source:
         maxEvents:      1000
         fileNames:      ["G4_stage2.root"]
 }
-services.DAPHNEChannelMapService.FileName: "PDVD_PDS_Mapping_v07082025.json"
-services.WireReadout.PDMapTool.MappingFile: "PDVD_PDS_Mapping_v07082025.json"
+#services.DAPHNEChannelMapService.FileName: "PDVD_PDS_Mapping_v07082025.json"
+#services.WireReadout.PDMapTool.MappingFile: "PDVD_PDS_Mapping_v07082025.json"
 physics:
 {
         producers:

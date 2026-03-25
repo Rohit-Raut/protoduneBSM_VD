@@ -329,7 +329,7 @@ void evgen::HepMCFileGen::produce(art::Event& e)
     //Values from ciaran Gsimple_larsoft_convertor
     constexpr double kOriginX = 6.8498;
     constexpr double kOriginY = 6.3396;
-    constexpr double kOriginZ = 676.3798;
+    constexpr double kOriginZ = 676.3789;
     constexpr double kTheta = -0.940732467;  // -53.8 in radian
     
     //translate: shift HNLs decay position from T2 target to NP02 larsoft origin
@@ -351,9 +351,17 @@ void evgen::HepMCFileGen::produce(art::Event& e)
 
 	int pdg = 0;
 	double eLab = 0, px = 0, py = 0, pz = 0;
-	if()
-
-    }
+	if(!(iss>> pdg >> eLab >> px >> py >> pz)){
+	    mf::LogWarning("HepMCFileGen")<<"Failedd to parse particle line: "<<pLine;
+	    continue;
+	}
+	mf::LogDebug("HepMCFileGen")<<"Particle "<<particleIndex<<" : PDG= "<< pdg <<", E = "<<eLab<<" GeV, Px = "<<px<<", Py= "<<py<<", pz = "<<pz<<"GeV/c";
+	const double px_lar = py;
+	const double py_lar = -std::cos(kTheta) * px  + std::sin(kTheta) * pz;
+	const double pz_lar = std::sin(kTheta) * px + std::cos(kTheta) * pz;
+	TLorentzVector position(posX, posY, posZ, 0.0);
+	TLorentzVector momentum(px_lar, py_lar, pz_lar, eLab);
+    
     
 
     simb::MCParticle particle(particleIndex, pdg, "primary");
@@ -361,7 +369,7 @@ void evgen::HepMCFileGen::produce(art::Event& e)
     truth.Add(particle);
 
     // Fill histograms
-    FillParticleHistograms(pdg, px, py, pz, eLab, posX, posY, posZ);
+    FillParticleHistograms(pdg, px_lar, py_lar, pz_lar, eLab, posX, posY, posZ);
     FillHNLHistograms(hnl);
 
     totalEnergy += eLab;

@@ -25,8 +25,8 @@ source:
   maxEvents:  30000
   fileNames: ["g4_stage1_protoDUNE.root"]
 }
-services.DAPHNEChannelMapService.FileName: "PDVD_PDS_Mapping_v07082025.json"
-services.WireReadout.PDMapTool.MappingFile: "PDVD_PDS_Mapping_v07082025.json"
+#services.DAPHNEChannelMapService.FileName: "PDVD_PDS_Mapping_v07082025.json"
+#services.WireReadout.PDMapTool.MappingFile: "PDVD_PDS_Mapping_v07082025.json"
 physics:
 {
 
