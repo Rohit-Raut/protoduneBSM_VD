@@ -281,41 +281,80 @@ void evgen::HepMCFileGen::produce(art::Event& e)
   // --- Read daughter particle lines ------------------------------------------
   const auto particleLines = ReadParticleLines();
 
+  //Updating this section to prcoess the new detector geometry transformation
+  //
   // --- Process each particle -------------------------------------------------
-  const double zHalfLength = (fDetectorLimits[5] - fDetectorLimits[4]) / 2.0;
-  double totalEnergy = 0.0;
-  int particleIndex = 0;
+  //const double zHalfLength = (fDetectorLimits[5] - fDetectorLimits[4]) / 2.0;
+  //double totalEnergy = 0.0;
+  //int particleIndex = 0;
 
-  for (const auto& pLine : particleLines) {
-    iss.clear();
-    iss.str(pLine);
+  //for (const auto& pLine : particleLines) {
+  //  iss.clear();
+  //  iss.str(pLine);
 
-    int    pdg = 0;
-    double eLab = 0, px = 0, py = 0, pz = 0;
-    if (!(iss >> pdg >> eLab >> px >> py >> pz)) {
-      mf::LogWarning("HepMCFileGen")
-        << "Failed to parse particle line: " << pLine;
-      continue;
+  //  int    pdg = 0;
+  //  double eLab = 0, px = 0, py = 0, pz = 0;
+  //  if (!(iss >> pdg >> eLab >> px >> py >> pz)) {
+  //    mf::LogWarning("HepMCFileGen")
+  //      << "Failed to parse particle line: " << pLine;
+  //    continue;
+  //  }
+
+  //  mf::LogDebug("HepMCFileGen")
+  //    << "Particle " << particleIndex << ": PDG=" << pdg
+  //    << ", E=" << eLab << " GeV, Px=" << px
+  //    << ", Py=" << py << ", Pz=" << pz << " GeV/c";
+
+  //  // Convert decay position from metres to cm; centre in z
+  //  const double posX = hnl.xf * kMtoCm;
+  //  const double posY = hnl.yf * kMtoCm;
+  //  const double posZ = hnl.zf * kMtoCm + zHalfLength;
+
+  //  MF_LOG_DEBUG("HepMCFileGen")
+  //    << "  TPC Z length (cm): " << 2.0 * zHalfLength
+  //    << "  Z limits (cm): [" << fDetectorLimits[4]
+  //    << ", " << fDetectorLimits[5] << "]";
+
+  //  // Build MCParticle and add to truth record
+  //  TLorentzVector position(posX, posY, posZ, 0.0);
+  //  TLorentzVector momentum(px, py, pz, eLab);
+
+    
+
+
+
+    //implemneting the correct geometry transformation here, make a peroper code later on
+    //NP02 geometry: origin of NP02 in T2 Target coordinate (in m)
+    //and rotation angle of NP02 with w.r.t beam axis
+    //Values from ciaran Gsimple_larsoft_convertor
+    constexpr double kOriginX = 6.8498;
+    constexpr double kOriginY = 6.3396;
+    constexpr double kOriginZ = 676.3798;
+    constexpr double kTheta = -0.940732467;  // -53.8 in radian
+    
+    //translate: shift HNLs decay position from T2 target to NP02 larsoft origin
+    const double dx = hnl.xf - kOriginX;
+    const double dy = hnl.yf - kOriginY;
+    const double dz = hnl.zf - kOriginZ;
+
+    // Rotate T2 Frame ->Larsoft Frame, then covert m to cm
+    const double posX = dy * kMtoCm;
+    const double posY = (-std::cos(kTheta)*dx + std::sin(kTheta)*dz) * kMtoCm;
+    const double posZ = (std::sin(kTheta)*dx + std::cos(kTheta)*dz) * kMtoCm;
+
+    mf::LogInfo("HepMCFileGen")<<"HNLs decay position in LArsoft (Cm) : X = "<<posX<<", Y = "<<posY<<", Z = "<<posZ;
+    double totalEnergy = 0.0;
+    int particleIndex = 0;
+    for(const auto& pLine: particleLines){
+	iss.clear();
+	iss.str(pLine);
+
+	int pdg = 0;
+	double eLab = 0, px = 0, py = 0, pz = 0;
+	if()
+
     }
-
-    mf::LogDebug("HepMCFileGen")
-      << "Particle " << particleIndex << ": PDG=" << pdg
-      << ", E=" << eLab << " GeV, Px=" << px
-      << ", Py=" << py << ", Pz=" << pz << " GeV/c";
-
-    // Convert decay position from metres to cm; centre in z
-    const double posX = hnl.xf * kMtoCm;
-    const double posY = hnl.yf * kMtoCm;
-    const double posZ = hnl.zf * kMtoCm + zHalfLength;
-
-    MF_LOG_DEBUG("HepMCFileGen")
-      << "  TPC Z length (cm): " << 2.0 * zHalfLength
-      << "  Z limits (cm): [" << fDetectorLimits[4]
-      << ", " << fDetectorLimits[5] << "]";
-
-    // Build MCParticle and add to truth record
-    TLorentzVector position(posX, posY, posZ, 0.0);
-    TLorentzVector momentum(px, py, pz, eLab);
+    
 
     simb::MCParticle particle(particleIndex, pdg, "primary");
     particle.AddTrajectoryPoint(position, momentum);
