@@ -1,39 +1,31 @@
-# basic source code CMakeLists.txt
-
-art_make(BASENAME_ONLY
-	MODULE_LIBRARIES
-	larcore::ServiceUtil	
-	larcore::Geometry_Geometry_service
-	larcorealg::Geometry
-	larcoreobj::SummaryData
-	larcoreobj::SimpleTypesAndConstants
-	larcoreobj::SummaryData
-	lardataobj::RecoBase
-	lardataobj::Simulation
-	larsim::Simulation
-	nusimdata_SimulationBase
-	art::Framework_Core
-	art::Framework_Principal
-	art::Framework_Services_Registry
-	art::Persistency_Common
-  lardataobj::RawData
-  artdaq_core::artdaq-core_Data
-  artdaq_core::artdaq-core_Utilities
-	canvas::canvas
-	messagefacility::MF_MessageLogger
-	hep_concurrency
-	fhiclcpp::fhiclcpp
-	fhiclcpp::types
-	cetlib::cetlib
-	cetlib_except::cetlib_except
-	ifdh::ifdh 
-	art_root_io::tfile_support
-	ROOT::Core
-	ROOT::Hist
-	ROOT::Physics
-	ROOT::Tree
-	art_root_io::TFileService_service
-	)
+cet_build_plugin(HepMCFileGen art::module
+        LIBRARIES
+        larcore::ServiceUtil
+        larcore::Geometry_Geometry_service
+        larcorealg::Geometry
+        larcoreobj::SummaryData
+        larcoreobj::SimpleTypesAndConstants
+        lardataobj::RecoBase
+        lardataobj::RawData
+        nusimdata::SimulationBase
+        art::Framework_Core
+        art::Framework_Principal
+        art::Framework_Services_Registry
+        art::Persistency_Common
+        art_root_io::tfile_support
+        art_root_io::TFileService_service
+        canvas::canvas
+        messagefacility::MF_MessageLogger
+        fhiclcpp::fhiclcpp
+        fhiclcpp::types
+        cetlib::cetlib
+        cetlib_except::cetlib_except
+        ROOT::Core
+        ROOT::Hist
+        ROOT::Physics
+        ROOT::Tree
+        BASENAME_ONLY
+)
 
 install_headers()
 install_source()

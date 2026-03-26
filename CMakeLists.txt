@@ -12,58 +12,49 @@
 #  make package (builds distribution tarfile)
 # ======================================================================
 
+# use cmake 3.14 or later
+cmake_minimum_required (VERSION 3.20 FATAL_ERROR)
+# cmake_policy(VERSION 3.19)
 
-# use cmake 3.12 or later
-cmake_minimum_required (VERSION 3.12)
-
-project(pdhdbsmsimulation LANGUAGES CXX C)
-
-# cetbuildtools contains our cmake modules
-find_package(cetbuildtools REQUIRED)
-
-list(APPEND CMAKE_MODULE_PATH
-     $ENV{CANVAS_ROOT_IO_DIR}/Modules
-     $ENV{ART_DIR}/Modules
-#     ${CMAKE_CURRENT_SOURCE_DIR}/Modules
-)
+find_package(cetmodules REQUIRED)
+project(dunesw LANGUAGES CXX)
+set(${PROJECT_NAME}_CMAKE_PROJECT_VERSION_STRING 10.10.04d00)
 
 include(CetCMakeEnv)
-set(${PROJECT_NAME}_CMAKE_PROJECT_VERSION_STRING 10.01.04)
 cet_cmake_env()
 
 cet_set_compiler_flags(DIAGS CAUTIOUS
   WERROR
   NO_UNDEFINED
-  EXTRA_FLAGS -pedantic
-  EXTRA_CXX_FLAGS -Wno-unused-local-typedefs
+  EXTRA_FLAGS -pedantic -Wno-unused-local-typedefs
 )
+
+find_package( art REQUIRED EXPORT )
+find_package( art_root_io REQUIRED EXPORT )
+find_package( canvas_root_io REQUIRED EXPORT )
+find_package( Boost REQUIRED )
+find_package(ROOT REQUIRED)
+find_package( dunecore REQUIRED EXPORT )
+find_package( larcore REQUIRED EXPORT )
+find_package( lardata REQUIRED EXPORT )
+find_package( larcorealg REQUIRED EXPORT )
+find_package( lardataalg REQUIRED EXPORT )
+find_package( nurandom REQUIRED EXPORT )
 
 cet_report_compiler_flags()
 
-# these are minimum required versions, not the actual product versions
-find_ups_product( larsoft )
-find_ups_product( nutools )
-find_ups_product( art )
-find_ups_product( artdaq_core )
-find_ups_product( dunedetdataformats )
-find_ups_product( cetbuildtools ) # LIBRARY_OUTPUT_DIRECTORY, etc.
-
-# macros for dictionary and simple_plugin
+# macros for artdaq_dictionary and simple_plugin
 include(ArtDictionary)
 include(ArtMake)
 include(BuildPlugins)
 
-# add cet_find_library commands here when needed
-
-# ADD SOURCE CODE SUBDIRECTORIES HERE
-#add_subdirectory(pdhdbsmsimulation)
+# nothing yet
 
 #ADD source subdirectory for pdvd
 add_subdirectory(pdvdbsmsimulation)
 
 # ups - table and config files
 # must be AFTER all other subdirectories
-add_subdirectory(ups)
+cet_cmake_config()
 
-# packaging utility - must be last
-include(UseCPack)
+

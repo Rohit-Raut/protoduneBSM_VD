@@ -1,3 +1,4 @@
+#
 #include "HepMCFileGen.fcl"
 #include "services_refactored_pdune.fcl"
 
@@ -21,6 +22,11 @@ source: {
     firstEvent: 1
 
 }
+
+services.DAPHNEChannelMapService.FileName: "PDVD_PDS_Mapping_v07082025.json"
+services.WireReadout.PDMapTool.MappingFile: "PDVD_PDS_Mapping_v07082025.json"
+
+
 physics: {
     producers: {
 	generator: @local::standard_hepmcfilegen
@@ -44,5 +50,6 @@ outputs:
     }
 }
 
-physics.producers.generator.filename: "/pnfs/dune/scratch/users/rraut/protodunedm/HNLs/NP02_dat_format_testing/events-ndecay-246MeV-1e-06-fromkaon+-w133.dat"
+physics.producers.generator.filename: "/home/rraut/pdvd_hnls_bsm_flux/NP02_dat_format_testing/events-ndecay-246MeV-1e-06-fromkaon+-w133.dat"
+
 physics.producers.generator.EventPerPOT: 10
