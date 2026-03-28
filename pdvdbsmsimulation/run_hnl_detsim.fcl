@@ -24,7 +24,7 @@ source:
 {
         module_type:    RootInput
         maxEvents:      1000
-        fileNames:      ["G4_stage2.root"]
+        fileNames:      ["/project/dune/pdvd_hnls_bsm_flux/HNL_Data/G4_stage2.root"]
 }
 services.DAPHNEChannelMapService.FileName: "PDVD_PDS_Mapping_v07082025.json"
 services.WireReadout.PDMapTool.MappingFile: "PDVD_PDS_Mapping_v07082025.json"
@@ -70,7 +70,7 @@ outputs:
     out1:
     {
                 module_type:    RootOutput
-                fileName:       "detsim_cosmic.root"
+                fileName:       "/project/dune/pdvd_hnls_bsm_flux/HNL_Data/detsim_cosmic.root"
                 dataTier:       "detector-simulated"
                 compressionLevel:1
                 fastCloning:    true

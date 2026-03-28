@@ -26,6 +26,20 @@ cet_build_plugin(HepMCFileGen art::module
         ROOT::Tree
         BASENAME_ONLY
 )
+cet_build_plugin(PDVDActiveVolumeFilter art::filter
+    LIBRARIES
+    larcore::Geometry_Geometry_service
+    larcorealg::Geometry
+    nusimdata::SimulationBase
+    art::Framework_Core
+    art::Framework_Principal
+    art::Framework_Services_Registry
+    messagefacility::MF_MessageLogger
+    fhiclcpp::fhiclcpp
+    cetlib::cetlib
+    cetlib_except::cetlib_except
+)
+
 
 install_headers()
 install_source()

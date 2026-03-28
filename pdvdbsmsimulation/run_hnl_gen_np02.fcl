@@ -1,11 +1,11 @@
 #
 #include "HepMCFileGen.fcl"
 #include "services_refactored_pdune.fcl"
-
+#include "PDVDActiveVolumeFilter.fcl"
 process_name:HepMCFileGen
 
 services:{
-    TFileService: 	{fileName: "hnl_gen_np02_hist.root"}
+    TFileService: 	{fileName: "/project/dune/pdvd_hnls_bsm_flux/HNL_Data/hnl_gen_np02_hist.root"}
     TimeTracker: 	@local::dune_time_tracker
     MemoryTracker: 	@local::dune_memory_tracker
     RandomNumberGenerator: {}
@@ -33,7 +33,10 @@ physics: {
     	rns: {module_type: "RandomNumberSaver"}
 
     }
-    simulate: [generator, rns]
+    filters:{
+	activevol: @local::pdvdactivevolumefilter
+    }
+    simulate: [generator, rns, activevol]
     stream1: [out1]
     trigger_paths: [simulate]
     end_paths: [stream1]
@@ -44,9 +47,10 @@ outputs:
     out1: 
     {
 	module_type: RootOutput
-	fileName: "hnls_gen_np02_246MeV_kaonminus.root"
+	fileName: "/project/dune/pdvd_hnls_bsm_flux/HNL_Data/hnls_gen_np02_246MeV_kaonminus.root"
 	dataTier: "generated"
 	compressionLevel: 1
+	SelectEvents: [simulate]
     }
 }
 

@@ -1,0 +1,9 @@
+BEGIN_PROLOG
+pdvdactivevolumefilter: {
+    module_type: "PDVDActiveVolumeFilter"
+    MCTruthLabel: "generator"
+    Debug: 	false
+}
+
+END_PROLOG
+

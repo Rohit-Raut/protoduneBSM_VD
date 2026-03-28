@@ -6,7 +6,7 @@ process_name: G4Stage2
 
 services:
 {
-  TFileService: { fileName: "g4_protoDUNE_hist.root" }
+  TFileService: { fileName: "/project/dune/pdvd_hnls_bsm_flux/HNL_Data/g4_protoDUNE_hist.root" }
   TimeTracker:       {}
   MemoryTracker:     {} # default is one
   RandomNumberGenerator: {} #ART native random number generator
@@ -54,7 +54,7 @@ outputs:
   out1:
   {
     module_type: RootOutput
-    fileName:    "%ifb_g4_stage2.root"
+    fileName:    "/project/dune/pdvd_hnls_bsm_flux/HNL_Data/%ifb_g4_stage2.root"
     dataTier:    "simulated"
     outputCommands: [ "keep *" ]
     #outputCommands: [ "keep *", "drop sim::SimEnergyDeposits_largeant_*_*"]

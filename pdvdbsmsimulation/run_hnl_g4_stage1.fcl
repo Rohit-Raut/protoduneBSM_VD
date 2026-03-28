@@ -4,7 +4,7 @@
 process_name: G4Stage1
 
 services: {
-    TFileService: { fileName: "g4_protoDUNE_hist.root"}
+    TFileService: { fileName: "/project/dune/pdvd_hnls_bsm_flux/HNL_Data/g4_protoDUNE_hist.root"}
     TimeTracker: {}
     MemoryTracker: {}
     RandomNumberGenerator: {}
@@ -19,7 +19,7 @@ services: {
 source: 
 {
     module_type: RootInput
-    maxEvents: 10
+    maxEvents: 1000
     fileNames: ["gen_protoDUNE.root"]
 
 }
@@ -43,7 +43,7 @@ outputs:
 {
     out1: {
 	module_type: RootOutput
-    	fileName: 	"%ifb_g4_stage1.root"
+    	fileName: 	"/project/dune/pdvd_hnls_bsm_flux/HNL_Data/%ifb_g4_stage1.root"
     	dataTier: 	"simulated"
     	outputCommands: [ "keep *" ]
     	compressionLevel: 1
